@@ -1,0 +1,1198 @@
+{
+  "metadata": {
+    "experiment": "codeagent_r_baseline",
+    "timestamp_utc": "2026-12-29T22:42:30.113563+00:00",
+    "seed": 42,
+    "model": {
+      "name": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_compute_dtype": "float16",
+      "bnb_4bit_use_double_quant": true,
+      "torch_dtype": "float16",
+      "device_map": "auto"
+    },
+    "generation": {
+      "do_sample": false,
+      "temperature": 0.0,
+      "max_new_tokens": 512
+    },
+    "execution": {
+      "timeout_seconds": 5.0,
+      "max_retries": 3
+    },
+    "dataset": {
+      "name": "evalplus/humanevalplus",
+      "split": "test",
+      "limit": 50
+    }
+  },
+  "summary": {
+    "total_tasks": 50,
+    "passed_tasks": 39,
+    "pass_at_1": 0.78,
+    "timeout_count": 2,
+    "timeout_rate": 0.04,
+    "error_breakdown": {
+      "AssertionError": 8,
+      "TimeoutError": 2,
+      "IndexError": 1
+    },
+    "mean_total_tokens": 276.3,
+    "mean_completion_tokens": 104.54,
+    "mean_generation_latency_ms": 7031.35,
+    "mean_execution_latency_ms": 454.58
+  },
+  "records": [
+    {
+      "task_id": "HumanEval/0",
+      "entry_point": "has_close_elements",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[i] - numbers[j]) < threshold:\n                return True\n    return False\n```",
+        "code": "from typing import List\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[i] - numbers[j]) < threshold:\n                return True\n    return False\n",
+        "prompt_tokens": 189,
+        "completion_tokens": 68,
+        "total_tokens": 257,
+        "latency_ms": 6172.728
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 235.064,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/1",
+      "entry_point": "separate_paren_groups",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    paren_string = paren_string.replace(\" \", \"\")  # Remove spaces from the input string\n    result = []\n    current_group = \"\"\n    depth = 0\n\n    for char in paren_string:\n        if char == '(':\n            depth += 1\n            current_group += char\n        elif char == ')':\n            depth -= 1\n            current_group += char\n            if depth == 0:\n                result.append(current_group)\n                current_group = \"\"\n\n    return result\n```",
+        "code": "from typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    paren_string = paren_string.replace(\" \", \"\")  # Remove spaces from the input string\n    result = []\n    current_group = \"\"\n    depth = 0\n\n    for char in paren_string:\n        if char == '(':\n            depth += 1\n            current_group += char\n        elif char == ')':\n            depth -= 1\n            current_group += char\n            if depth == 0:\n                result.append(current_group)\n                current_group = \"\"\n\n    return result\n",
+        "prompt_tokens": 180,
+        "completion_tokens": 123,
+        "total_tokens": 303,
+        "latency_ms": 8263.887
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 192.572,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/2",
+      "entry_point": "truncate_number",
+      "generation": {
+        "raw_text": "```python\n\ndef truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    return number - int(number)\n```",
+        "code": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    return number - int(number)\n",
+        "prompt_tokens": 150,
+        "completion_tokens": 91,
+        "total_tokens": 241,
+        "latency_ms": 6018.586
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 205.569,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/3",
+      "entry_point": "below_zero",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef below_zero(operations: List[int]) -> bool:\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n```",
+        "code": "from typing import List\n\ndef below_zero(operations: List[int]) -> bool:\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n",
+        "prompt_tokens": 184,
+        "completion_tokens": 54,
+        "total_tokens": 238,
+        "latency_ms": 3625.118
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 229.864,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/4",
+      "entry_point": "mean_absolute_deviation",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    if not numbers:\n        return 0.0\n    \n    mean_value = sum(numbers) / len(numbers)\n    deviations = [abs(x - mean_value) for x in numbers]\n    mad = sum(deviations) / len(deviations)\n    \n    return mad\n```",
+        "code": "from typing import List\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    if not numbers:\n        return 0.0\n    \n    mean_value = sum(numbers) / len(numbers)\n    deviations = [abs(x - mean_value) for x in numbers]\n    mad = sum(deviations) / len(deviations)\n    \n    return mad\n",
+        "prompt_tokens": 182,
+        "completion_tokens": 171,
+        "total_tokens": 353,
+        "latency_ms": 11480.903
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 227.248,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/5",
+      "entry_point": "intersperse",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    if not numbers:\n        return []\n    \n    result = [numbers[0]]\n    for num in numbers[1:]:\n        result.extend([delimeter, num])\n    \n    return result\n```",
+        "code": "from typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    if not numbers:\n        return []\n    \n    result = [numbers[0]]\n    for num in numbers[1:]:\n        result.extend([delimeter, num])\n    \n    return result\n",
+        "prompt_tokens": 157,
+        "completion_tokens": 66,
+        "total_tokens": 223,
+        "latency_ms": 4382.316
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 205.471,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/6",
+      "entry_point": "parse_nested_parens",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    stack = []\n    max_depths = []\n    current_depth = 0\n\n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n            current_depth += 1\n            max_depths.append(current_depth)\n        elif char == ')':\n            stack.pop()\n            current_depth -= 1\n\n    return max_depths\n```",
+        "code": "from typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    stack = []\n    max_depths = []\n    current_depth = 0\n\n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n            current_depth += 1\n            max_depths.append(current_depth)\n        elif char == ')':\n            stack.pop()\n            current_depth -= 1\n\n    return max_depths\n",
+        "prompt_tokens": 177,
+        "completion_tokens": 98,
+        "total_tokens": 275,
+        "latency_ms": 6517.502
+      },
+      "execution": {
+        "passed": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/codeagent_r_0doyq8_9/solution.py\", line 51, in <module>\n    check(parse_nested_parens)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/codeagent_r_0doyq8_9/solution.py\", line 49, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/codeagent_r_0doyq8_9/solution.py\", line 42, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "timed_out": false,
+        "latency_ms": 193.327,
+        "error_type": "AssertionError",
+        "error_message": null,
+        "line_number": 42
+      }
+    },
+    {
+      "task_id": "HumanEval/7",
+      "entry_point": "filter_by_substring",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    return [s for s in strings if substring in s]\n```",
+        "code": "from typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    return [s for s in strings if substring in s]\n",
+        "prompt_tokens": 158,
+        "completion_tokens": 41,
+        "total_tokens": 199,
+        "latency_ms": 2764.18
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 197.876,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/8",
+      "entry_point": "sum_product",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List, Tuple\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    if not numbers:\n        return (0, 1)\n    \n    total_sum = sum(numbers)\n    total_product = 1\n    \n    for number in numbers:\n        total_product *= number\n    \n    return total_sum, total_product\n```",
+        "code": "from typing import List, Tuple\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    if not numbers:\n        return (0, 1)\n    \n    total_sum = sum(numbers)\n    total_product = 1\n    \n    for number in numbers:\n        total_product *= number\n    \n    return total_sum, total_product\n",
+        "prompt_tokens": 177,
+        "completion_tokens": 74,
+        "total_tokens": 251,
+        "latency_ms": 4968.174
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 247.223,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/9",
+      "entry_point": "rolling_max",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    if not numbers:\n        return []\n    \n    max_so_far = numbers[0]\n    result = [max_so_far]\n    \n    for num in numbers[1:]:\n        max_so_far = max(max_so_far, num)\n        result.append(max_so_far)\n    \n    return result\n```",
+        "code": "from typing import List\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    if not numbers:\n        return []\n    \n    max_so_far = numbers[0]\n    result = [max_so_far]\n    \n    for num in numbers[1:]:\n        max_so_far = max(max_so_far, num)\n        result.append(max_so_far)\n    \n    return result\n",
+        "prompt_tokens": 165,
+        "completion_tokens": 81,
+        "total_tokens": 246,
+        "latency_ms": 5403.852
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 264.006,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/10",
+      "entry_point": "make_palindrome",
+      "generation": {
+        "raw_text": "```python\n\nfrom typing import *\nfrom collections import *\n\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    for i in range(len(string), 0, -1):\n        if string[:i] == string[:i][::-1]:\n            return string + string[i-1::-1]\n    return string\n```",
+        "code": "from typing import *\nfrom collections import *\n\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    for i in range(len(string), 0, -1):\n        if string[:i] == string[:i][::-1]:\n            return string + string[i-1::-1]\n    return string\n",
+        "prompt_tokens": 207,
+        "completion_tokens": 192,
+        "total_tokens": 399,
+        "latency_ms": 12908.878
+      },
+      "execution": {
+        "passed": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/codeagent_r_lg1t0h_b/solution.py\", line 57, in <module>\n    check(make_palindrome)\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/tmp/codeagent_r_lg1t0h_b/solution.py\", line 55, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/codeagent_r_lg1t0h_b/solution.py\", line 48, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "timed_out": false,
+        "latency_ms": 207.906,
+        "error_type": "AssertionError",
+        "error_message": null,
+        "line_number": 48
+      }
+    },
+    {
+      "task_id": "HumanEval/11",
+      "entry_point": "string_xor",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    # Convert strings to lists for easier manipulation\n    list_a = [int(x) for x in a]\n    list_b = [int(x) for x in b]\n\n    # Perform XOR operation\n    xor_result = [a ^ b for a, b in zip(list_a, list_b)]\n\n    # Convert the result back to a string\n    return ''.join(str(bit) for bit in xor_result)\n```",
+        "code": "from typing import List\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    # Convert strings to lists for easier manipulation\n    list_a = [int(x) for x in a]\n    list_b = [int(x) for x in b]\n\n    # Perform XOR operation\n    xor_result = [a ^ b for a, b in zip(list_a, list_b)]\n\n    # Convert the result back to a string\n    return ''.join(str(bit) for bit in xor_result)\n",
+        "prompt_tokens": 147,
+        "completion_tokens": 166,
+        "total_tokens": 313,
+        "latency_ms": 11076.233
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 212.254,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/12",
+      "entry_point": "longest",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List, Optional\n\ndef longest(strings: List[str]) -> Optional[str]:\n    if not strings:\n        return None\n    \n    max_length = 0\n    longest_string = \"\"\n    \n    for string in strings:\n        if len(string) > max_length:\n            max_length = len(string)\n            longest_string = string\n    \n    return longest_string\n```",
+        "code": "from typing import List, Optional\n\ndef longest(strings: List[str]) -> Optional[str]:\n    if not strings:\n        return None\n    \n    max_length = 0\n    longest_string = \"\"\n    \n    for string in strings:\n        if len(string) > max_length:\n            max_length = len(string)\n            longest_string = string\n    \n    return longest_string\n",
+        "prompt_tokens": 167,
+        "completion_tokens": 78,
+        "total_tokens": 245,
+        "latency_ms": 5207.175
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 228.262,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/13",
+      "entry_point": "greatest_common_divisor",
+      "generation": {
+        "raw_text": "```python\n\ndef greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    >>> greatest_common_divisor(3, 5)\n    1\n    >>> greatest_common_divisor(25, 15)\n    5\n    \"\"\"\n    while b != 0:\n        a, b = b, a % b\n    return a\n```",
+        "code": "def greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    >>> greatest_common_divisor(3, 5)\n    1\n    >>> greatest_common_divisor(25, 15)\n    5\n    \"\"\"\n    while b != 0:\n        a, b = b, a % b\n    return a\n",
+        "prompt_tokens": 137,
+        "completion_tokens": 93,
+        "total_tokens": 230,
+        "latency_ms": 6197.726
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 206.534,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/14",
+      "entry_point": "all_prefixes",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef all_prefixes(string: str) -> List[str]:\n    return [string[:i] for i in range(1, len(string) + 1)]\n```",
+        "code": "from typing import List\n\ndef all_prefixes(string: str) -> List[str]:\n    return [string[:i] for i in range(1, len(string) + 1)]\n",
+        "prompt_tokens": 124,
+        "completion_tokens": 43,
+        "total_tokens": 167,
+        "latency_ms": 2870.06
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 231.343,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/15",
+      "entry_point": "string_sequence",
+      "generation": {
+        "raw_text": "```python\n\ndef string_sequence(n: int) -> str:\n    return \" \".join(str(i) for i in range(n + 1))\n```",
+        "code": "def string_sequence(n: int) -> str:\n    return \" \".join(str(i) for i in range(n + 1))\n",
+        "prompt_tokens": 133,
+        "completion_tokens": 32,
+        "total_tokens": 165,
+        "latency_ms": 2169.851
+      },
+      "execution": {
+        "passed": false,
+        "exit_code": -1,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": true,
+        "latency_ms": 5010.907,
+        "error_type": "TimeoutError",
+        "error_message": "Execution exceeded 5.0s timeout.",
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/16",
+      "entry_point": "count_distinct_characters",
+      "generation": {
+        "raw_text": "```python\n\nfrom typing import *\nfrom collections import *\n\ndef count_distinct_characters(string: str) -> int:\n    return len(set(string.lower()))\n```",
+        "code": "from typing import *\nfrom collections import *\n\ndef count_distinct_characters(string: str) -> int:\n    return len(set(string.lower()))\n",
+        "prompt_tokens": 135,
+        "completion_tokens": 32,
+        "total_tokens": 167,
+        "latency_ms": 2214.778
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 208.516,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/17",
+      "entry_point": "parse_music",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef parse_music(music_string: str) -> List[int]:\n    \"\"\"\n    Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    not last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quater note, lasts one beat\n\n    >>> parse_music('o o| .| o| o| .| .| .| .| o o')\n    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\n    \"\"\"\n    # Split the input string into individual notes\n    notes = music_string.split()\n    \n    # Initialize an empty list to store the number of beats for each note\n    beats = []\n    \n    # Iterate over each note and determine its duration\n    for note in notes:\n        if note == 'o':\n            beats.append(4)\n        elif note == 'o|':\n            beats.append(2)\n        elif note == '.|':\n            beats.append(1)\n    \n    return beats\n```",
+        "code": "from typing import List\n\ndef parse_music(music_string: str) -> List[int]:\n    \"\"\"\n    Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    not last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quater note, lasts one beat\n\n    >>> parse_music('o o| .| o| o| .| .| .| .| o o')\n    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\n    \"\"\"\n    # Split the input string into individual notes\n    notes = music_string.split()\n    \n    # Initialize an empty list to store the number of beats for each note\n    beats = []\n    \n    # Iterate over each note and determine its duration\n    for note in notes:\n        if note == 'o':\n            beats.append(4)\n        elif note == 'o|':\n            beats.append(2)\n        elif note == '.|':\n            beats.append(1)\n    \n    return beats\n",
+        "prompt_tokens": 237,
+        "completion_tokens": 273,
+        "total_tokens": 510,
+        "latency_ms": 18303.51
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 206.992,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/18",
+      "entry_point": "how_many_times",
+      "generation": {
+        "raw_text": "```python\n\ndef how_many_times(string: str, substring: str) -> int:\n    count = 0\n    start = 0\n    while True:\n        index = string.find(substring, start)\n        if index == -1:\n            break\n        count += 1\n        start = index + 1\n    return count\n```",
+        "code": "def how_many_times(string: str, substring: str) -> int:\n    count = 0\n    start = 0\n    while True:\n        index = string.find(substring, start)\n        if index == -1:\n            break\n        count += 1\n        start = index + 1\n    return count\n",
+        "prompt_tokens": 153,
+        "completion_tokens": 74,
+        "total_tokens": 227,
+        "latency_ms": 4932.791
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 221.69,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/19",
+      "entry_point": "sort_numbers",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    # Mapping of number words to their numeric values\n    num_map = {\n        \"zero\": 0, \"one\": 1, \"two\": 2, \"three\": 3, \"four\": 4,\n        \"five\": 5, \"six\": 6, \"seven\": 7, \"eight\": 8, \"nine\": 9\n    }\n    \n    # Splitting the input string into individual number words\n    words = numbers.split()\n    \n    # Converting each word to its corresponding numeric value\n    nums = [num_map[word] for word in words]\n    \n    # Sorting the list of numbers\n    nums.sort()\n    \n    # Converting the sorted list back to a string\n    sorted_nums_str = ' '.join(str(num) for num in nums)\n    \n    return sorted_nums_str\n```",
+        "code": "from typing import List\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    # Mapping of number words to their numeric values\n    num_map = {\n        \"zero\": 0, \"one\": 1, \"two\": 2, \"three\": 3, \"four\": 4,\n        \"five\": 5, \"six\": 6, \"seven\": 7, \"eight\": 8, \"nine\": 9\n    }\n    \n    # Splitting the input string into individual number words\n    words = numbers.split()\n    \n    # Converting each word to its corresponding numeric value\n    nums = [num_map[word] for word in words]\n    \n    # Sorting the list of numbers\n    nums.sort()\n    \n    # Converting the sorted list back to a string\n    sorted_nums_str = ' '.join(str(num) for num in nums)\n    \n    return sorted_nums_str\n",
+        "prompt_tokens": 170,
+        "completion_tokens": 278,
+        "total_tokens": 448,
+        "latency_ms": 18472.652
+      },
+      "execution": {
+        "passed": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/codeagent_r_w3vc5sex/solution.py\", line 62, in <module>\n    check(sort_numbers)\n    ~~~~~^^^^^^^^^^^^^^\n  File \"/tmp/codeagent_r_w3vc5sex/solution.py\", line 60, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/codeagent_r_w3vc5sex/solution.py\", line 53, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "timed_out": false,
+        "latency_ms": 199.249,
+        "error_type": "AssertionError",
+        "error_message": null,
+        "line_number": 53
+      }
+    },
+    {
+      "task_id": "HumanEval/20",
+      "entry_point": "find_closest_elements",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List, Tuple\n\ndef find_closest_elements(numbers: List[float]) -> Tuple[float, float]:\n    if len(numbers) < 2:\n        raise ValueError(\"List must contain at least two elements\")\n    \n    # Sort the list to make it easier to find the closest pair\n    sorted_numbers = sorted(numbers)\n    \n    # Initialize variables to store the closest pair\n    closest_pair = (sorted_numbers[0], sorted_numbers[1])\n    \n    # Iterate through the sorted list to find the closest pair\n    for i in range(1, len(sorted_numbers) - 1):\n        current_pair = (sorted_numbers[i], sorted_numbers[i + 1])\n        if abs(current_pair[0] - current_pair[1]) < abs(closest_pair[0] - closest_pair[1]):\n            closest_pair = current_pair\n    \n    return closest_pair\n```",
+        "code": "from typing import List, Tuple\n\ndef find_closest_elements(numbers: List[float]) -> Tuple[float, float]:\n    if len(numbers) < 2:\n        raise ValueError(\"List must contain at least two elements\")\n    \n    # Sort the list to make it easier to find the closest pair\n    sorted_numbers = sorted(numbers)\n    \n    # Initialize variables to store the closest pair\n    closest_pair = (sorted_numbers[0], sorted_numbers[1])\n    \n    # Iterate through the sorted list to find the closest pair\n    for i in range(1, len(sorted_numbers) - 1):\n        current_pair = (sorted_numbers[i], sorted_numbers[i + 1])\n        if abs(current_pair[0] - current_pair[1]) < abs(closest_pair[0] - closest_pair[1]):\n            closest_pair = current_pair\n    \n    return closest_pair\n",
+        "prompt_tokens": 231,
+        "completion_tokens": 184,
+        "total_tokens": 415,
+        "latency_ms": 12298.844
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 248.999,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/21",
+      "entry_point": "rescale_to_unit",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef rescale_to_unit(numbers: List[float]) -> List[float]:\n    \"\"\"\n    Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    \"\"\"\n    min_val = min(numbers)\n    max_val = max(numbers)\n    return [(num - min_val) / (max_val - min_val) for num in numbers]\n```",
+        "code": "from typing import List\n\ndef rescale_to_unit(numbers: List[float]) -> List[float]:\n    \"\"\"\n    Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    \"\"\"\n    min_val = min(numbers)\n    max_val = max(numbers)\n    return [(num - min_val) / (max_val - min_val) for num in numbers]\n",
+        "prompt_tokens": 190,
+        "completion_tokens": 160,
+        "total_tokens": 350,
+        "latency_ms": 10623.135
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 284.052,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/22",
+      "entry_point": "filter_integers",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List, Any\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    return [item for item in values if isinstance(item, int)]\n```",
+        "code": "from typing import List, Any\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    return [item for item in values if isinstance(item, int)]\n",
+        "prompt_tokens": 157,
+        "completion_tokens": 39,
+        "total_tokens": 196,
+        "latency_ms": 2583.141
+      },
+      "execution": {
+        "passed": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/codeagent_r_gfcyuunt/solution.py\", line 38, in <module>\n    check(filter_integers)\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/tmp/codeagent_r_gfcyuunt/solution.py\", line 36, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/codeagent_r_gfcyuunt/solution.py\", line 29, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "timed_out": false,
+        "latency_ms": 256.252,
+        "error_type": "AssertionError",
+        "error_message": null,
+        "line_number": 29
+      }
+    },
+    {
+      "task_id": "HumanEval/23",
+      "entry_point": "strlen",
+      "generation": {
+        "raw_text": "```python\n\ndef strlen(string: str) -> int:\n    \"\"\" Return length of given string\n    >>> strlen('')\n    0\n    >>> strlen('abc')\n    3\n    \"\"\"\n    return len(string)\n```",
+        "code": "def strlen(string: str) -> int:\n    \"\"\" Return length of given string\n    >>> strlen('')\n    0\n    >>> strlen('abc')\n    3\n    \"\"\"\n    return len(string)\n",
+        "prompt_tokens": 108,
+        "completion_tokens": 47,
+        "total_tokens": 155,
+        "latency_ms": 3105.359
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 203.229,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/24",
+      "entry_point": "largest_divisor",
+      "generation": {
+        "raw_text": "```python\n\ndef largest_divisor(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n\n    >>> largest_divisor(15)\n    5\n    \"\"\"\n    for i in range(n-1, 0, -1):\n        if n % i == 0:\n            return i\n    return 1  # If no divisor is found, return 1 (since every number is divisible by 1)\n\n```",
+        "code": "def largest_divisor(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n\n    >>> largest_divisor(15)\n    5\n    \"\"\"\n    for i in range(n-1, 0, -1):\n        if n % i == 0:\n            return i\n    return 1  # If no divisor is found, return 1 (since every number is divisible by 1)\n",
+        "prompt_tokens": 118,
+        "completion_tokens": 105,
+        "total_tokens": 223,
+        "latency_ms": 7073.094
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 1255.459,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/25",
+      "entry_point": "factorize",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef factorize(n: int) -> List[int]:\n    \"\"\" Return list of prime factors of given integer in the order from smallest to largest.\n    Each of the factors should be listed number of times corresponding to how many times it appeares in factorization.\n    Input number should be equal to the product of all factors\n    >>> factorize(8)\n    [2, 2, 2]\n    >>> factorize(25)\n    [5, 5]\n    >>> factorize(70)\n    [2, 5, 7]\n    \"\"\"\n    factors = []\n    # Divide n by 2 until n is odd\n    while n % 2 == 0:\n        factors.append(2)\n        n //= 2\n    \n    # Check for odd factors starting from 3\n    i = 3\n    while i * i <= n:\n        while n % i == 0:\n            factors.append(i)\n            n //= i\n        i += 2\n    \n    # If n is a prime number greater than 2\n    if n > 2:\n        factors.append(n)\n    \n    return factors\n```",
+        "code": "from typing import List\n\ndef factorize(n: int) -> List[int]:\n    \"\"\" Return list of prime factors of given integer in the order from smallest to largest.\n    Each of the factors should be listed number of times corresponding to how many times it appeares in factorization.\n    Input number should be equal to the product of all factors\n    >>> factorize(8)\n    [2, 2, 2]\n    >>> factorize(25)\n    [5, 5]\n    >>> factorize(70)\n    [2, 5, 7]\n    \"\"\"\n    factors = []\n    # Divide n by 2 until n is odd\n    while n % 2 == 0:\n        factors.append(2)\n        n //= 2\n    \n    # Check for odd factors starting from 3\n    i = 3\n    while i * i <= n:\n        while n % i == 0:\n            factors.append(i)\n            n //= i\n        i += 2\n    \n    # If n is a prime number greater than 2\n    if n > 2:\n        factors.append(n)\n    \n    return factors\n",
+        "prompt_tokens": 193,
+        "completion_tokens": 245,
+        "total_tokens": 438,
+        "latency_ms": 16466.167
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 280.051,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/26",
+      "entry_point": "remove_duplicates",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    seen = set()\n    result = []\n    for num in numbers:\n        if num not in seen:\n            seen.add(num)\n            result.append(num)\n    return result\n```",
+        "code": "from typing import List\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    seen = set()\n    result = []\n    for num in numbers:\n        if num not in seen:\n            seen.add(num)\n            result.append(num)\n    return result\n",
+        "prompt_tokens": 149,
+        "completion_tokens": 58,
+        "total_tokens": 207,
+        "latency_ms": 3920.957
+      },
+      "execution": {
+        "passed": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/codeagent_r_3tcc_l5a/solution.py\", line 44, in <module>\n    check(remove_duplicates)\n    ~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/codeagent_r_3tcc_l5a/solution.py\", line 42, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/codeagent_r_3tcc_l5a/solution.py\", line 35, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "timed_out": false,
+        "latency_ms": 243.641,
+        "error_type": "AssertionError",
+        "error_message": null,
+        "line_number": 35
+      }
+    },
+    {
+      "task_id": "HumanEval/27",
+      "entry_point": "flip_case",
+      "generation": {
+        "raw_text": "```python\n\ndef flip_case(string: str) -> str:\n    return ''.join(char.swapcase() for char in string)\n\n```",
+        "code": "def flip_case(string: str) -> str:\n    return ''.join(char.swapcase() for char in string)\n",
+        "prompt_tokens": 113,
+        "completion_tokens": 28,
+        "total_tokens": 141,
+        "latency_ms": 1875.253
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 213.161,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/28",
+      "entry_point": "concatenate",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef concatenate(strings: List[str]) -> str:\n    \"\"\" Concatenate list of strings into a single string\n    >>> concatenate([])\n    ''\n    >>> concatenate(['a', 'b', 'c'])\n    'abc'\n    \"\"\"\n    return ''.join(strings)\n```",
+        "code": "from typing import List\n\ndef concatenate(strings: List[str]) -> str:\n    \"\"\" Concatenate list of strings into a single string\n    >>> concatenate([])\n    ''\n    >>> concatenate(['a', 'b', 'c'])\n    'abc'\n    \"\"\"\n    return ''.join(strings)\n",
+        "prompt_tokens": 122,
+        "completion_tokens": 62,
+        "total_tokens": 184,
+        "latency_ms": 4209.271
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 223.798,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/29",
+      "entry_point": "filter_by_prefix",
+      "generation": {
+        "raw_text": "```python\nfrom typing import List\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    return [s for s in strings if s.startswith(prefix)]\n```",
+        "code": "from typing import List\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    return [s for s in strings if s.startswith(prefix)]\n",
+        "prompt_tokens": 152,
+        "completion_tokens": 40,
+        "total_tokens": 192,
+        "latency_ms": 2680.145
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 219.293,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/30",
+      "entry_point": "get_positive",
+      "generation": {
+        "raw_text": "```python\n\nfrom typing import List\n\ndef get_positive(l: List[int]) -> List[int]:\n    return [num for num in l if num > 0]\n\n```",
+        "code": "from typing import List\n\ndef get_positive(l: List[int]) -> List[int]:\n    return [num for num in l if num > 0]\n",
+        "prompt_tokens": 183,
+        "completion_tokens": 36,
+        "total_tokens": 219,
+        "latency_ms": 2420.255
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 227.425,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/31",
+      "entry_point": "is_prime",
+      "generation": {
+        "raw_text": "```python\n\ndef is_prime(n):\n    \"\"\"Return true if a given number is prime, and false otherwise.\n    >>> is_prime(6)\n    False\n    >>> is_prime(101)\n    True\n    >>> is_prime(11)\n    True\n    >>> is_prime(13441)\n    True\n    >>> is_prime(61)\n    True\n    >>> is_prime(4)\n    False\n    >>> is_prime(1)\n    False\n    \"\"\"\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n```",
+        "code": "def is_prime(n):\n    \"\"\"Return true if a given number is prime, and false otherwise.\n    >>> is_prime(6)\n    False\n    >>> is_prime(101)\n    True\n    >>> is_prime(11)\n    True\n    >>> is_prime(13441)\n    True\n    >>> is_prime(61)\n    True\n    >>> is_prime(4)\n    False\n    >>> is_prime(1)\n    False\n    \"\"\"\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n",
+        "prompt_tokens": 171,
+        "completion_tokens": 152,
+        "total_tokens": 323,
+        "latency_ms": 10224.351
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 198.706,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/32",
+      "entry_point": "find_zero",
+      "generation": {
+        "raw_text": "```python\nimport math\n\ndef poly(xs: list, x: float):\n    \"\"\"\n    Evaluates polynomial with coefficients xs at point x.\n    return xs[0] + xs[1] * x + xs[1] * x^2 + .... xs[n] * x^n\n    \"\"\"\n    return sum([coeff * math.pow(x, i) for i, coeff in enumerate(xs)])\n\ndef find_zero(xs: list):\n    \"\"\" xs are coefficients of a polynomial.\n    find_zero find x such that poly(x) = 0.\n    find_zero returns only only zero point, even if there are many.\n    Moreover, find_zero only takes list xs having even number of coefficients\n    and largest non zero coefficient as it guarantees\n    a solution.\n    >>> round(find_zero([1, 2]), 2) # f(x) = 1 + 2x\n    -0.5\n    >>> round(find_zero([-6, 11, -6, 1]), 2) # (x - 1) * (x - 2) * (x - 3) = -6 + 11x - 6x^2 + x^3\n    1.0\n    \"\"\"\n    n = len(xs)\n    if n % 2 != 0:\n        raise ValueError(\"Polynomial must have even number of coefficients.\")\n    \n    c = xs[-1]\n    if c == 0:\n        return 0\n    \n    x = 0\n    while True:\n        y = poly(xs, x)\n        if abs(y) < 1e-9:\n            break\n        x += 1 / y\n    \n    return x\n```",
+        "code": "import math\n\ndef poly(xs: list, x: float):\n    \"\"\"\n    Evaluates polynomial with coefficients xs at point x.\n    return xs[0] + xs[1] * x + xs[1] * x^2 + .... xs[n] * x^n\n    \"\"\"\n    return sum([coeff * math.pow(x, i) for i, coeff in enumerate(xs)])\n\ndef find_zero(xs: list):\n    \"\"\" xs are coefficients of a polynomial.\n    find_zero find x such that poly(x) = 0.\n    find_zero returns only only zero point, even if there are many.\n    Moreover, find_zero only takes list xs having even number of coefficients\n    and largest non zero coefficient as it guarantees\n    a solution.\n    >>> round(find_zero([1, 2]), 2) # f(x) = 1 + 2x\n    -0.5\n    >>> round(find_zero([-6, 11, -6, 1]), 2) # (x - 1) * (x - 2) * (x - 3) = -6 + 11x - 6x^2 + x^3\n    1.0\n    \"\"\"\n    n = len(xs)\n    if n % 2 != 0:\n        raise ValueError(\"Polynomial must have even number of coefficients.\")\n    \n    c = xs[-1]\n    if c == 0:\n        return 0\n    \n    x = 0\n    while True:\n        y = poly(xs, x)\n        if abs(y) < 1e-9:\n            break\n        x += 1 / y\n    \n    return x\n",
+        "prompt_tokens": 326,
+        "completion_tokens": 353,
+        "total_tokens": 679,
+        "latency_ms": 23791.909
+      },
+      "execution": {
+        "passed": false,
+        "exit_code": -1,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": true,
+        "latency_ms": 5008.332,
+        "error_type": "TimeoutError",
+        "error_message": "Execution exceeded 5.0s timeout.",
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/33",
+      "entry_point": "sort_third",
+      "generation": {
+        "raw_text": "```python\n\nfrom typing import List\n\ndef sort_third(l: List[int]) -> List[int]:\n    # Extract elements at indices divisible by 3\n    third_elements = [l[i] for i in range(0, len(l), 3)]\n    \n    # Sort these elements\n    third_elements.sort()\n    \n    # Replace the original elements at indices divisible by 3 with the sorted elements\n    for i, value in enumerate(third_elements):\n        l[i * 3] = value\n    \n    return l\n```",
+        "code": "from typing import List\n\ndef sort_third(l: List[int]) -> List[int]:\n    # Extract elements at indices divisible by 3\n    third_elements = [l[i] for i in range(0, len(l), 3)]\n    \n    # Sort these elements\n    third_elements.sort()\n    \n    # Replace the original elements at indices divisible by 3 with the sorted elements\n    for i, value in enumerate(third_elements):\n        l[i * 3] = value\n    \n    return l\n",
+        "prompt_tokens": 215,
+        "completion_tokens": 109,
+        "total_tokens": 324,
+        "latency_ms": 7354.394
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 269.681,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/34",
+      "entry_point": "unique",
+      "generation": {
+        "raw_text": "```python\n\nfrom typing import List\n\ndef unique(l: List[int]) -> List[int]:\n    return sorted(set(l))\n```",
+        "code": "from typing import List\n\ndef unique(l: List[int]) -> List[int]:\n    return sorted(set(l))\n",
+        "prompt_tokens": 142,
+        "completion_tokens": 27,
+        "total_tokens": 169,
+        "latency_ms": 1857.049
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 238.366,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/35",
+      "entry_point": "max_element",
+      "generation": {
+        "raw_text": "```python\n\ndef max_element(l: list):\n    \"\"\"Return maximum element in the list.\n    >>> max_element([1, 2, 3])\n    3\n    >>> max_element([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    123\n    \"\"\"\n    return max(l)\n```",
+        "code": "def max_element(l: list):\n    \"\"\"Return maximum element in the list.\n    >>> max_element([1, 2, 3])\n    3\n    >>> max_element([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    123\n    \"\"\"\n    return max(l)\n",
+        "prompt_tokens": 152,
+        "completion_tokens": 91,
+        "total_tokens": 243,
+        "latency_ms": 6105.583
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 238.059,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/36",
+      "entry_point": "fizz_buzz",
+      "generation": {
+        "raw_text": "```python\n\nfrom typing import *\nfrom collections import *\n\ndef fizz_buzz(n: int) -> int:\n    count = 0\n    for i in range(1, n):\n        if i % 11 == 0 or i % 13 == 0:\n            count += str(i).count('7')\n    return count\n```",
+        "code": "from typing import *\nfrom collections import *\n\ndef fizz_buzz(n: int) -> int:\n    count = 0\n    for i in range(1, n):\n        if i % 11 == 0 or i % 13 == 0:\n            count += str(i).count('7')\n    return count\n",
+        "prompt_tokens": 149,
+        "completion_tokens": 74,
+        "total_tokens": 223,
+        "latency_ms": 5006.408
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 1188.642,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/37",
+      "entry_point": "sort_even",
+      "generation": {
+        "raw_text": "```python\n\nfrom typing import List\n\ndef sort_even(l: List[int]) -> List[int]:\n    # Extract even indices from the list\n    even_indices = [l[i] for i in range(0, len(l), 2)]\n    \n    # Sort the extracted even indices\n    even_indices.sort()\n    \n    # Create a new list with sorted even indices\n    result = [even_indices[i // 2] if i % 2 == 0 else l[i] for i in range(len(l))]\n    \n    return result\n```",
+        "code": "from typing import List\n\ndef sort_even(l: List[int]) -> List[int]:\n    # Extract even indices from the list\n    even_indices = [l[i] for i in range(0, len(l), 2)]\n    \n    # Sort the extracted even indices\n    even_indices.sort()\n    \n    # Create a new list with sorted even indices\n    result = [even_indices[i // 2] if i % 2 == 0 else l[i] for i in range(len(l))]\n    \n    return result\n",
+        "prompt_tokens": 188,
+        "completion_tokens": 113,
+        "total_tokens": 301,
+        "latency_ms": 7670.861
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 248.133,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/38",
+      "entry_point": "decode_cyclic",
+      "generation": {
+        "raw_text": "```python\n\nfrom typing import *\nfrom collections import *\n\ndef encode_cyclic(s: str):\n    \"\"\"\n    returns encoded string by cycling groups of three characters.\n    \"\"\"\n    # split string to groups. Each of length 3.\n    groups = [s[(3 * i):min((3 * i + 3), len(s))] for i in range((len(s) + 2) // 3)]\n    # cycle elements in each group. Unless group has fewer elements than 3.\n    groups = [(group[1:] + group[0]) if len(group) == 3 else group for group in groups]\n    return \"\".join(groups)\n\ndef decode_cyclic(s: str):\n    \"\"\"\n    takes as input string encoded with encode_cyclic function. Returns decoded string.\n    \"\"\"\n    # split string into groups of three characters\n    groups = [s[i:i+3] for i in range(0, len(s), 3)]\n    # reverse the groups to get the original order\n    groups.reverse()\n    # join the groups back into a string\n    return ''.join(groups)\n```",
+        "code": "from typing import *\nfrom collections import *\n\ndef encode_cyclic(s: str):\n    \"\"\"\n    returns encoded string by cycling groups of three characters.\n    \"\"\"\n    # split string to groups. Each of length 3.\n    groups = [s[(3 * i):min((3 * i + 3), len(s))] for i in range((len(s) + 2) // 3)]\n    # cycle elements in each group. Unless group has fewer elements than 3.\n    groups = [(group[1:] + group[0]) if len(group) == 3 else group for group in groups]\n    return \"\".join(groups)\n\ndef decode_cyclic(s: str):\n    \"\"\"\n    takes as input string encoded with encode_cyclic function. Returns decoded string.\n    \"\"\"\n    # split string into groups of three characters\n    groups = [s[i:i+3] for i in range(0, len(s), 3)]\n    # reverse the groups to get the original order\n    groups.reverse()\n    # join the groups back into a string\n    return ''.join(groups)\n",
+        "prompt_tokens": 223,
+        "completion_tokens": 229,
+        "total_tokens": 452,
+        "latency_ms": 15304.778
+      },
+      "execution": {
+        "passed": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/codeagent_r_qit8cnzr/solution.py\", line 57, in <module>\n    check(decode_cyclic)\n    ~~~~~^^^^^^^^^^^^^^^\n  File \"/tmp/codeagent_r_qit8cnzr/solution.py\", line 55, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/codeagent_r_qit8cnzr/solution.py\", line 48, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "timed_out": false,
+        "latency_ms": 217.128,
+        "error_type": "AssertionError",
+        "error_message": null,
+        "line_number": 48
+      }
+    },
+    {
+      "task_id": "HumanEval/39",
+      "entry_point": "prime_fib",
+      "generation": {
+        "raw_text": "```python\n\nfrom typing import *\nfrom collections import *\n\ndef prime_fib(n: int) -> int:\n    def is_prime(num: int) -> bool:\n        if num <= 1:\n            return False\n        for i in range(2, int(math.sqrt(num)) + 1):\n            if num % i == 0:\n                return False\n        return True\n\n    fib_sequence = [0, 1]\n    while len(fib_sequence) < n:\n        next_fib = fib_sequence[-1] + fib_sequence[-2]\n        fib_sequence.append(next_fib)\n\n    prime_fibs = [num for num in fib_sequence if is_prime(num)]\n    return prime_fibs[n - 1]\n\n# Test cases\nprint(prime_fib(1))  # Output: 2\nprint(prime_fib(2))  # Output: 3\nprint(prime_fib(3))  # Output: 5\nprint(prime_fib(4))  # Output: 13\nprint(prime_fib(5))  # Output: 89\n```",
+        "code": "from typing import *\nfrom collections import *\n\ndef prime_fib(n: int) -> int:\n    def is_prime(num: int) -> bool:\n        if num <= 1:\n            return False\n        for i in range(2, int(math.sqrt(num)) + 1):\n            if num % i == 0:\n                return False\n        return True\n\n    fib_sequence = [0, 1]\n    while len(fib_sequence) < n:\n        next_fib = fib_sequence[-1] + fib_sequence[-2]\n        fib_sequence.append(next_fib)\n\n    prime_fibs = [num for num in fib_sequence if is_prime(num)]\n    return prime_fibs[n - 1]\n\n# Test cases\nprint(prime_fib(1))  # Output: 2\nprint(prime_fib(2))  # Output: 3\nprint(prime_fib(3))  # Output: 5\nprint(prime_fib(4))  # Output: 13\nprint(prime_fib(5))  # Output: 89\n",
+        "prompt_tokens": 164,
+        "completion_tokens": 232,
+        "total_tokens": 396,
+        "latency_ms": 15431.835
+      },
+      "execution": {
+        "passed": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/codeagent_r_ng3k19lz/solution.py\", line 22, in <module>\n    print(prime_fib(1))  # Output: 2\n          ~~~~~~~~~^^^\n  File \"/tmp/codeagent_r_ng3k19lz/solution.py\", line 19, in prime_fib\n    return prime_fibs[n - 1]\n           ~~~~~~~~~~^^^^^^^\nIndexError: list index out of range\n",
+        "timed_out": false,
+        "latency_ms": 121.03,
+        "error_type": "IndexError",
+        "error_message": "list index out of range",
+        "line_number": 19
+      }
+    },
+    {
+      "task_id": "HumanEval/40",
+      "entry_point": "triples_sum_to_zero",
+      "generation": {
+        "raw_text": "```python\n\nfrom typing import List\n\ndef triples_sum_to_zero(l: List[int]) -> bool:\n    l.sort()\n    for i in range(len(l) - 2):\n        left, right = i + 1, len(l) - 1\n        while left < right:\n            current_sum = l[i] + l[left] + l[right]\n            if current_sum == 0:\n                return True\n            elif current_sum < 0:\n                left += 1\n            else:\n                right -= 1\n    return False\n```",
+        "code": "from typing import List\n\ndef triples_sum_to_zero(l: List[int]) -> bool:\n    l.sort()\n    for i in range(len(l) - 2):\n        left, right = i + 1, len(l) - 1\n        while left < right:\n            current_sum = l[i] + l[left] + l[right]\n            if current_sum == 0:\n                return True\n            elif current_sum < 0:\n                left += 1\n            else:\n                right -= 1\n    return False\n",
+        "prompt_tokens": 224,
+        "completion_tokens": 116,
+        "total_tokens": 340,
+        "latency_ms": 7739.777
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 233.292,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/41",
+      "entry_point": "car_race_collision",
+      "generation": {
+        "raw_text": "```python\n\ndef car_race_collision(n: int) -> int:\n    return n ** 2\n```",
+        "code": "def car_race_collision(n: int) -> int:\n    return n ** 2\n",
+        "prompt_tokens": 216,
+        "completion_tokens": 23,
+        "total_tokens": 239,
+        "latency_ms": 1535.458
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 204.022,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/42",
+      "entry_point": "incr_list",
+      "generation": {
+        "raw_text": "```python\n\ndef incr_list(l: list) -> list:\n    return [x + 1 for x in l]\n\n```",
+        "code": "def incr_list(l: list) -> list:\n    return [x + 1 for x in l]\n",
+        "prompt_tokens": 178,
+        "completion_tokens": 27,
+        "total_tokens": 205,
+        "latency_ms": 1827.532
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 245.914,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/43",
+      "entry_point": "pairs_sum_to_zero",
+      "generation": {
+        "raw_text": "```python\n\ndef pairs_sum_to_zero(l):\n    seen = set()\n    for num in l:\n        if -num in seen:\n            return True\n        seen.add(num)\n    return False\n```",
+        "code": "def pairs_sum_to_zero(l):\n    seen = set()\n    for num in l:\n        if -num in seen:\n            return True\n        seen.add(num)\n    return False\n",
+        "prompt_tokens": 222,
+        "completion_tokens": 43,
+        "total_tokens": 265,
+        "latency_ms": 2839.247
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 226.268,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/44",
+      "entry_point": "change_base",
+      "generation": {
+        "raw_text": "```python\n\ndef change_base(x: int, base: int) -> str:\n    if base < 2 or base > 9:\n        raise ValueError(\"Base must be between 2 and 9.\")\n    \n    digits = []\n    while x > 0:\n        digits.append(str(x % base))\n        x //= base\n    \n    return ''.join(reversed(digits))\n\n# Test cases\nprint(change_base(8, 3))  # Output: '22'\nprint(change_base(8, 2))  # Output: '1000'\nprint(change_base(7, 2))  # Output: '111'\n```",
+        "code": "def change_base(x: int, base: int) -> str:\n    if base < 2 or base > 9:\n        raise ValueError(\"Base must be between 2 and 9.\")\n    \n    digits = []\n    while x > 0:\n        digits.append(str(x % base))\n        x //= base\n    \n    return ''.join(reversed(digits))\n\n# Test cases\nprint(change_base(8, 3))  # Output: '22'\nprint(change_base(8, 2))  # Output: '1000'\nprint(change_base(7, 2))  # Output: '111'\n",
+        "prompt_tokens": 162,
+        "completion_tokens": 136,
+        "total_tokens": 298,
+        "latency_ms": 9070.902
+      },
+      "execution": {
+        "passed": false,
+        "exit_code": 1,
+        "stdout": "22\n1000\n111\n",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/codeagent_r_i8vpyt3f/solution.py\", line 49, in <module>\n    check(change_base)\n    ~~~~~^^^^^^^^^^^^^\n  File \"/tmp/codeagent_r_i8vpyt3f/solution.py\", line 47, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/codeagent_r_i8vpyt3f/solution.py\", line 40, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "timed_out": false,
+        "latency_ms": 204.477,
+        "error_type": "AssertionError",
+        "error_message": null,
+        "line_number": 40
+      }
+    },
+    {
+      "task_id": "HumanEval/45",
+      "entry_point": "triangle_area",
+      "generation": {
+        "raw_text": "```python\n\ndef triangle_area(a, h):\n    \"\"\"Given length of a side and high return area for a triangle.\n    >>> triangle_area(5, 3)\n    7.5\n    \"\"\"\n    return 0.5 * a * h\n```",
+        "code": "def triangle_area(a, h):\n    \"\"\"Given length of a side and high return area for a triangle.\n    >>> triangle_area(5, 3)\n    7.5\n    \"\"\"\n    return 0.5 * a * h\n",
+        "prompt_tokens": 111,
+        "completion_tokens": 56,
+        "total_tokens": 167,
+        "latency_ms": 3741.219
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 215.079,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/46",
+      "entry_point": "fib4",
+      "generation": {
+        "raw_text": "```python\n\nfrom typing import *\nfrom collections import *\n\ndef fib4(n: int) -> int:\n    if n == 0 or n == 1:\n        return 0\n    elif n == 2:\n        return 2\n    else:\n        a, b, c, d = 0, 0, 2, 0\n        for _ in range(4, n+1):\n            a, b, c, d = b, c, d, a + b + c + d\n        return d\n```",
+        "code": "from typing import *\nfrom collections import *\n\ndef fib4(n: int) -> int:\n    if n == 0 or n == 1:\n        return 0\n    elif n == 2:\n        return 2\n    else:\n        a, b, c, d = 0, 0, 2, 0\n        for _ in range(4, n+1):\n            a, b, c, d = b, c, d, a + b + c + d\n        return d\n",
+        "prompt_tokens": 237,
+        "completion_tokens": 115,
+        "total_tokens": 352,
+        "latency_ms": 7688.602
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 215.081,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/47",
+      "entry_point": "median",
+      "generation": {
+        "raw_text": "```python\n\nfrom typing import List\n\ndef median(l: List[int]) -> float:\n    sorted_l = sorted(l)\n    n = len(sorted_l)\n    if n % 2 == 0:\n        return (sorted_l[n // 2 - 1] + sorted_l[n // 2]) / 2\n    else:\n        return sorted_l[n // 2]\n```",
+        "code": "from typing import List\n\ndef median(l: List[int]) -> float:\n    sorted_l = sorted(l)\n    n = len(sorted_l)\n    if n % 2 == 0:\n        return (sorted_l[n // 2 - 1] + sorted_l[n // 2]) / 2\n    else:\n        return sorted_l[n // 2]\n",
+        "prompt_tokens": 146,
+        "completion_tokens": 81,
+        "total_tokens": 227,
+        "latency_ms": 5359.999
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 235.253,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/48",
+      "entry_point": "is_palindrome",
+      "generation": {
+        "raw_text": "```python\n\ndef is_palindrome(text: str) -> bool:\n    \"\"\"\n    Checks if given string is a palindrome\n    >>> is_palindrome('')\n    True\n    >>> is_palindrome('aba')\n    True\n    >>> is_palindrome('aaaaa')\n    True\n    >>> is_palindrome('zbcd')\n    False\n    \"\"\"\n    return text == text[::-1]\n```",
+        "code": "def is_palindrome(text: str) -> bool:\n    \"\"\"\n    Checks if given string is a palindrome\n    >>> is_palindrome('')\n    True\n    >>> is_palindrome('aba')\n    True\n    >>> is_palindrome('aaaaa')\n    True\n    >>> is_palindrome('zbcd')\n    False\n    \"\"\"\n    return text == text[::-1]\n",
+        "prompt_tokens": 136,
+        "completion_tokens": 81,
+        "total_tokens": 217,
+        "latency_ms": 5310.171
+      },
+      "execution": {
+        "passed": true,
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "latency_ms": 206.805,
+        "error_type": null,
+        "error_message": null,
+        "line_number": null
+      }
+    },
+    {
+      "task_id": "HumanEval/49",
+      "entry_point": "modp",
+      "generation": {
+        "raw_text": "```python\n\nfrom typing import *\nfrom collections import *\n\ndef modp(n: int, p: int) -> int:\n    return pow(n, 2, p)\n\n```",
+        "code": "from typing import *\nfrom collections import *\n\ndef modp(n: int, p: int) -> int:\n    return pow(n, 2, p)\n",
+        "prompt_tokens": 181,
+        "completion_tokens": 37,
+        "total_tokens": 218,
+        "latency_ms": 2500.775
+      },
+      "execution": {
+        "passed": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/codeagent_r_6gx_nn1k/solution.py\", line 39, in <module>\n    check(modp)\n    ~~~~~^^^^^^\n  File \"/tmp/codeagent_r_6gx_nn1k/solution.py\", line 37, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/codeagent_r_6gx_nn1k/solution.py\", line 30, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "timed_out": false,
+        "latency_ms": 227.61,
+        "error_type": "AssertionError",
+        "error_message": null,
+        "line_number": 30
+      }
+    }
+  ]
+}

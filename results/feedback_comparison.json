@@ -1,0 +1,71 @@
+{
+  "timestamp_utc": "2026-12-29T23:09:35.135144+00:00",
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "raw": {
+    "total_tasks": 50,
+    "final_passed_tasks": 39,
+    "final_pass_rate": 0.78,
+    "cumulative_pass_by_attempt": {
+      "attempt_0": 0.78,
+      "attempt_1": 0.78,
+      "attempt_2": 0.78,
+      "attempt_3": 0.78
+    },
+    "marginal_gain_by_retry": {
+      "retry_1": 0.0,
+      "retry_2": 0.0,
+      "retry_3": 0.0
+    },
+    "total_retry_attempts": 33,
+    "duplicate_retry_attempts": 26,
+    "loop_rate": 0.7879,
+    "mean_attempts_used": 1.66,
+    "mean_total_tokens_per_task": 728.16,
+    "mean_generation_latency_ms_per_task": 14938.53,
+    "mean_execution_latency_ms_per_task": 1163.69,
+    "error_breakdown_initial": {
+      "AssertionError": 8,
+      "TimeoutError": 2,
+      "IndexError": 1
+    },
+    "error_breakdown_final": {
+      "AssertionError": 7,
+      "IndexError": 2,
+      "TimeoutError": 2
+    }
+  },
+  "structured": {
+    "total_tasks": 50,
+    "final_passed_tasks": 40,
+    "final_pass_rate": 0.8,
+    "cumulative_pass_by_attempt": {
+      "attempt_0": 0.78,
+      "attempt_1": 0.78,
+      "attempt_2": 0.8,
+      "attempt_3": 0.8
+    },
+    "marginal_gain_by_retry": {
+      "retry_1": 0.0,
+      "retry_2": 0.02,
+      "retry_3": 0.0
+    },
+    "total_retry_attempts": 32,
+    "duplicate_retry_attempts": 24,
+    "loop_rate": 0.75,
+    "mean_attempts_used": 1.64,
+    "mean_total_tokens_per_task": 692.64,
+    "mean_generation_latency_ms_per_task": 14851.13,
+    "mean_execution_latency_ms_per_task": 1170.26,
+    "error_breakdown_initial": {
+      "AssertionError": 8,
+      "TimeoutError": 2,
+      "IndexError": 1
+    },
+    "error_breakdown_final": {
+      "AssertionError": 7,
+      "TimeoutError": 2,
+      "IndexError": 1
+    }
+  },
+  "structured_minus_raw_final_pass": 0.02
+}

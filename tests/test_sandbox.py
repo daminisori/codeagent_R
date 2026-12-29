@@ -52,6 +52,29 @@ class TestSandboxExecution(unittest.TestCase):
         result = execute_with_tests(solution, tests, entry_point="has_close_elements")
         self.assertTrue(result.passed)
 
+    def test_unittest_main_cannot_bypass_benchmark_tests(self) -> None:
+        solution = (
+            "import unittest\n\n"
+            "def change_base(x, base):\n"
+            "    return ''\n\n"
+            "class T(unittest.TestCase):\n"
+            "    def test_ok(self):\n"
+            "        self.assertEqual(1, 1)\n\n"
+            "if __name__ == '__main__':\n"
+            "    unittest.main()\n"
+        )
+        tests = "def check(candidate):\n    assert candidate(0, 2) == '0'\n"
+        result = execute_with_tests(solution, tests, entry_point="change_base")
+        self.assertFalse(result.passed)
+        self.assertEqual(result.error_type, "AssertionError")
+
+    def test_top_level_sys_exit_cannot_bypass_tests(self) -> None:
+        solution = "import sys\nsys.exit(0)\n\ndef f(x):\n    return x\n"
+        tests = "def check(candidate):\n    assert candidate(1) == 2\n"
+        result = execute_with_tests(solution, tests, entry_point="f")
+        self.assertFalse(result.passed)
+        self.assertEqual(result.error_type, "PrematureExitError")
+
 
 if __name__ == "__main__":
     unittest.main()
