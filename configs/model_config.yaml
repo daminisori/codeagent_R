@@ -1,0 +1,41 @@
+# CodeAgent-R Experiment Configuration
+# Designed for reproducible runs on free-tier Colab / Kaggle T4 (16GB) & L4 (24GB) GPUs.
+
+experiment:
+  name: "codeagent_r_baseline"
+  seed: 42
+  output_dir: "results"
+
+models:
+  primary:
+    name: "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+    load_in_4bit: true
+    bnb_4bit_quant_type: "nf4"
+    bnb_4bit_compute_dtype: "float16"
+    bnb_4bit_use_double_quant: true
+    torch_dtype: "float16"
+    device_map: "auto"
+
+  secondary:
+    name: "Qwen/Qwen2.5-Coder-3B-Instruct"
+    load_in_4bit: true
+    bnb_4bit_quant_type: "nf4"
+    bnb_4bit_compute_dtype: "float16"
+    bnb_4bit_use_double_quant: true
+    torch_dtype: "float16"
+    device_map: "auto"
+
+generation:
+  # Greedy decoding for deterministic baseline reproducibility
+  do_sample: false
+  temperature: 0.0
+  max_new_tokens: 512
+
+execution:
+  timeout_seconds: 5.0
+  max_retries: 3
+
+dataset:
+  name: "evalplus/humanevalplus"
+  split: "test"
+  limit: 50  # Subset size for rapid T4/L4 iteration; set null for full 164
