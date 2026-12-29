@@ -1,10 +1,57 @@
-# Kaggle Notebook Setup
+# CodeAgent-R
 
-Local workspace configured for developing and syncing a Python Kaggle notebook (`notebook.ipynb`) with the Kaggle CLI (`kaggle`).
+> CodeAgent-R is a research pipeline, not a production app. Its job is to: 1) Prompt a quantized 1.5B model to write code, 2) Run it in a subprocess sandbox, 3) If it fails, parse the stderr into a structured JSON hint (not raw text), and 4) Prompt the model to retry. The ultimate goal is to log the pass rate, token usage, and retry count to prove whether structured feedback is more token-efficient than raw feedback for small models.
 
-## 1. Configure Kaggle Credentials
+## Project Structure
 
-The installed Kaggle CLI (`2.2.6`) supports two credential methods:
+```text
+codeagent_R/
+├── configs/
+│   └── model_config.yaml           # 4-bit model, greedy decoding, seed=42, timeout=5s
+├── notebooks/
+│   ├── 01_baseline.py              # Day 1 zero-feedback baseline
+│   └── 02_execution_feedback.py    # Day 2 raw stderr vs. structured JSON feedback
+├── src/
+│   ├── generation/generator.py     # 4-bit Qwen2.5-Coder wrapper + token/latency logging
+│   ├── execution/sandbox.py        # Isolated subprocess execution (5s timeout)
+│   ├── feedback/constructor.py     # Raw stderr & structured JSON hint constructors
+│   └── evaluation/metrics.py       # Pass@k, retry curves, marginal gains, loop rate
+├── tests/                          # Local unit tests (no GPU required)
+├── results/                        # Experiment JSON logs
+└── requirements.txt
+```
+
+## Quickstart (Kaggle GPU T4 / L4)
+
+Open a Kaggle Notebook with **GPU T4 x2** and **Internet ON**:
+
+```python
+!git clone https://github.com/daminisori/codeagent_R.git
+%cd codeagent_R
+!pip install -q -r requirements.txt
+
+# Day 1: Zero-feedback baseline
+!python notebooks/01_baseline.py --model-key primary
+
+# Day 2: Raw stderr vs. structured JSON feedback
+!python notebooks/02_execution_feedback.py --model-key primary --mode both
+```
+
+## Local Unit Tests
+
+Run all sandbox, feedback, and metric tests locally without a GPU:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+---
+
+## Kaggle CLI Setup (Optional)
+
+If syncing a standalone notebook (`notebook.ipynb`) via the Kaggle CLI (`kaggle`):
+
+### 1. Configure Kaggle Credentials
 
 - **API Access Token (recommended for Kaggle CLI 2.x):**
   1. Go to Kaggle **Settings** → **API** and create an API token (`KGAT_...`).
@@ -13,7 +60,7 @@ The installed Kaggle CLI (`2.2.6`) supports two credential methods:
   1. Download `kaggle.json` (`{"username": "...", "key": "..."}`) from Kaggle **Settings** → **API**.
   2. Place it at `%USERPROFILE%\.kaggle\kaggle.json`.
 
-## 2. Update Kernel Metadata
+### 2. Update Kernel Metadata
 
 Edit [`kernel-metadata.json`](kernel-metadata.json) and replace `YOUR_KAGGLE_USERNAME` in `"id"` with your Kaggle username:
 
@@ -21,28 +68,13 @@ Edit [`kernel-metadata.json`](kernel-metadata.json) and replace `YOUR_KAGGLE_USE
 "id": "your-username/codeagent-r-notebook"
 ```
 
-Optional settings in `kernel-metadata.json`:
-- `"enable_gpu": "true"` (or pass `--accelerator NvidiaTeslaT4` to `kaggle kernels push`)
-- `"dataset_sources": ["owner/dataset-slug"]`
-- `"competition_sources": ["competition-slug"]`
+### 3. Common CLI Commands
 
-## 3. Common Commands
-
-If `kaggle` is not on your `PATH`, use `python -m kaggle` (or add `C:\Users\Damini sori\AppData\Local\Python\pythoncore-3.14-64\Scripts` to `PATH`):
+If `kaggle` is not on your `PATH`, add `C:\Users\Damini sori\AppData\Local\Python\pythoncore-3.14-64\Scripts` to `PATH` or run `python -m kaggle`:
 
 ```powershell
-# Verify authentication
 python -m kaggle kernels list --mine
-
-# Push & run notebook on Kaggle
 python -m kaggle kernels push -p .
-
-# Quick save without running cells
-python -m kaggle kernels push -p . --no-run
-
-# Check run status
 python -m kaggle kernels status your-username/codeagent-r-notebook
-
-# Download notebook outputs
 python -m kaggle kernels output your-username/codeagent-r-notebook -p ./outputs
 ```
